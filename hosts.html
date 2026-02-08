@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Milan Airbnb  Host Qualities</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+</head>
+<body>
+<header>
+    <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light border-bottom box-shadow">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">Milan AirBnB</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
+                    aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between no-print">
+                <ul class="navbar-nav ms-auto">
+					<li class="nav-item"><a class="nav-link" href="features.html">Apartment Features</a></li>
+					<li class="nav-item"><a class="nav-link" href="hosts.html">Host Qualities</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+</header>
+
+<div class="container">
+    <main role="main" class="pb-3">
+  <h1>Host Qualities & Reviews</h1>
+  <h5 class="my-3">Superhost status, response rate, and verification affect reviews.</h5>
+   <!-- Comparison Table -->
+  <h2>Superhost vs. Non-Superhost Ratings</h2>
+  <table border="1"  class="table table-light">
+    <tr>
+      <th>Host Type</th>
+      <th>Average Review Score</th>
+      <th>Average Response Rate</th>
+      <th>Verified Identity</th>
+    </tr>
+    <tr>
+      <td>Superhost</td>
+      <td>96.12</td>
+      <td>98%</td>
+      <td>Yes</td>
+    </tr>
+    <tr>
+      <td>Non-Superhost</td>
+      <td>90.73</td>
+      <td>80%</td>
+      <td>No</td>
+    </tr>
+  </table>
+
+<div id="chartContainer" class="mt-3">
+<div class="row">
+	<div class="col-md-6 mb-4">
+		<h4>Average Review Scores: Superhosts vs Non-Superhosts</h4>
+        <canvas id="chart31"  class="mychart"></canvas>
+		</div>
+		<div class="col-md-6 mb-4">
+		<h4>Average Review Scores by Host Response Category</h4>
+        <canvas id="chart32" class="mychart"></canvas>
+		</div>
+    </div>
+</div>
+  
+  <img src="Hotel-Booking.png" align="right" width="300">
+
+  <!-- Feedback Form -->
+  <h2>Sign up to receive updated sales data</h2>
+  
+  <form method="post" onsubmit="f()">
+    <label for="name" style="font-weight:bold;">Your Name:</label><br>
+    <input type="text" id="name" name="name" required><br><br>
+
+    <label for="email" style="font-weight:bold;">Your Email:</label><br>
+    <input type="email" id="email" name="email" required><br><br>
+
+    <button type="submit">Submit</button>
+    <button type="reset">Clear</button>
+  </form>
+  
+  <p>&nbsp;</p>
+  <p>&nbsp;</p>
+  </main>
+  </div>
+  
+<footer class="footer mt-auto py-1 fixed-bottom">
+        <div class="container text-center">&copy; 2025 - MGCR 331</div>
+    </footer>
+	
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <script>
+  function f() {
+	  var form = document.forms[0];
+	  var s = 'Thanks ' + form.name.value + ', your email ' + form.email.value+' was added to the distribution list.';
+	  alert(s);
+	  return false;
+  }
+  
+    const ctx1 = document.getElementById('chart31');
+		// Chart 3 - 1
+        const data1 = {
+            labels: ['Superhost', 'Non-Superhost'],
+            datasets: [{
+                label: 'Rating',
+                data: [96.12, 90.73],
+            }]
+        };
+
+        const config1 = {
+            type: 'bar',
+            data: data1,
+            options: {
+                responsive: true,
+                //maintainAspectRatio: false, // Allows you to control the size via CSS/container
+                scales: {
+                    y: {
+					ticks: { stepSize: 1 },
+                    min: 88,
+                    max: 97
+					}
+                }
+            }
+        };
+		new Chart(ctx1, config1);
+		
+		// Chart 3 - 2
+		const ctx2 = document.getElementById('chart32');
+		const data2 = {
+            labels: ['High Response', 'Low response'],
+            datasets: [{
+                label: 'Rating',
+                data: [92.48, 91.89],
+            }]
+        };
+
+        const config2 = {
+            type: 'bar',
+            data: data2,
+            options: {
+                responsive: true,
+                //maintainAspectRatio: false, // Allows you to control the size via CSS/container
+                scales: {
+                    y: {
+					ticks: { stepSize: 0.5 },
+                    min: 91.5,
+                    max: 93
+					}
+                }
+            }
+        };
+		new Chart(ctx2, config2);
+  </script>
+</body>
+</html>

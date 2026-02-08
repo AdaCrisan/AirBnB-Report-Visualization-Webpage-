@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Milan AirBnB Insights</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+</head>
+<body>
+<header>
+    <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light border-bottom box-shadow">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">Milan AirBnB</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
+                    aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between no-print">
+                <ul class="navbar-nav ms-auto">
+					<li class="nav-item"><a class="nav-link" href="features.html">Apartment Features</a></li>
+					<li class="nav-item"><a class="nav-link" href="hosts.html">Host Qualities</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+</header>
+
+<div class="container">
+    <main role="main" class="pb-3">
+<h1>Milan AirBnB Insights</h1>
+    <aside class="aside1">
+      <ul>
+        <li><a href="https://www.airbnb.ca">Official Airbnb</a></li>
+        <li><a href="https://insideairbnb.com">Inside Airbnb Data</a></li>
+        <li><a href="https://www.statista.com/">Statista Tourism Data</a></li>
+      </ul>
+	  
+	  <img src="trip.png" width="250" style="margin-top: 80px;">
+    </aside>
+
+<div style="margin-right:250px;">
+<h5>
+The following data analyzes Airbnb listings in Milan. Each page presents data on listing location, amenities, and superhosts. Specifically, examining the link between each factor and average review scores; in order to examine what contributes to high review scores.
+<br/><br/><br/>
+</h5>
+
+<div id="chartContainer" class="mx-3">
+<div class="row">
+	<div class="col-md-6 mb-4">
+		<h4>Number of AirBnB Listings by Zipcode (Milan)</h4>
+        <canvas id="chart11"  class="mychart"></canvas>
+		</div>
+		<div class="col-md-6 mb-4">
+		<h4>Distribution of AirBnB Review Scores in Milan</h4>
+        <canvas id="chart12" class="mychart"></canvas>
+		</div>
+    </div>
+</div>
+</div>
+    </main>
+  </div>
+  
+  <footer class="footer mt-auto py-1 fixed-bottom">
+        <div class="container text-center">&copy; 2025 - MGCR 331</div>
+    </footer>
+  
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <script>
+    const ctx1 = document.getElementById('chart11');
+		// Chart 1 - 1
+        const data1 = {
+            labels: ['20121','20122','20123','20124','20129','20135','20144','20145','20154'],
+            datasets: [{
+                label: 'Listings',
+                data: [352, 169, 420, 1, 17, 12, 12, 4, 13],
+            }]
+        };
+
+        const config1 = {
+            type: 'bar',
+            data: data1,
+            options: {
+                responsive: true,
+                //maintainAspectRatio: false, // Allows you to control the size via CSS/container
+                scales: {
+                    y: {
+                        beginAtZero: true
+                    }
+                }
+            }
+        };
+		new Chart(ctx1, config1);
+		
+		// Chart 1 - 2
+		const ctx2 = document.getElementById('chart12');
+		const data2 = {
+            labels: ['40-44','45-49','50-54','55-59','60-64','65-69','70-74','75-79','80-84','85-89','90-94','95-100'],
+            datasets: [{
+                label: 'Review Score',
+                data: [3,0,1,0,9,7,12,28,62,113,264,501],
+            }]
+        };
+
+        const config2 = {
+            type: 'bar',
+            data: data2,
+            options: {
+                responsive: true,
+                //maintainAspectRatio: false, // Allows you to control the size via CSS/container
+                scales: {
+                    y: {
+                        beginAtZero: true
+                    }
+                }
+            }
+        };
+		new Chart(ctx2, config2);
+  </script>
+</body>
+</html>

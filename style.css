@@ -1,0 +1,39 @@
+body {
+	background-color: #f0faff !important;
+}
+
+header, footer {
+	background-color: #064067;
+}
+
+nav a, footer, footer a {
+	color:#ffffff!important;
+}
+
+nav a:hover, footer a:hover {
+	color:#CAF0F8!important;
+}
+h1, h2, h3, h4 {
+	font-family: "Roboto", sans-serif;
+	color: #064067 !important;
+}
+h1 {text-align: center;}
+
+.aside1 {
+	position:fixed;
+	top:80px;
+	right:20px;
+	left:auto;
+	width: 250px;
+	background-color:white;
+	border: 1px solid #999999;
+	padding:12px;
+	margin:12px;
+	border-radius: 10px; 
+}
+
+.aside1 ul {padding-left:0x; margin-left:0px;}
+
+.mychart {
+	background-color:white;
+}
